@@ -1,2 +1,4 @@
+from cubes_block import block
+
 def greeting():
-    print("Hello World!")
+    print(block.Block())
