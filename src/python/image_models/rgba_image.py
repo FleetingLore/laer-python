@@ -30,8 +30,11 @@ class RgbaImage:
         return target_list
 
 
-    def save(self, path):
+    def save_png(self, path):
         self.data.save(path)
+
+    def from_png(self, path):
+        return Image.open(path, "RGBA")
 
     def get_pixel(self, pixel_x, pixel_y):
         return self.data.getpixel((pixel_x, pixel_y))
