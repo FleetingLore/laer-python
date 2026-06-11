@@ -1,0 +1,1 @@
+print(hasattr("0.py", "im"))

@@ -1,0 +1,32 @@
+_______________________________
+[说明书]
+黎明工程_lustrous支线_信息分布
+[标准脚本]
+0.py  _初始化，在获取文件后运行它
+lustrous.py  _从这里开始
+w.py  _数据处理
+luster.py  _细节构成
+[拓展库]
+dot.py  _格库
+drew.py  _序列库
+rail.py  _I/O库
+mont.py  _界面系统库
+[流]
+input/  _在这里放置将要处理的材质图片
+output/  _处理完成的方块图形将放在这里
+_______________________________
+[mustard]
+dvclv_lustrous_mustard
+[script]
+0.py  _run it after obtaining the file
+lustrous.py _shell
+w.py  _for loading data
+luster.py  _for drawing graph
+[model]
+dot.py  _for dots
+drew.py  _for pixels
+rail.py  _for I/O
+mont.py  _for UI
+[floder]
+input/  _place the images to be processed here
+output/  _the processed square graphics will be placed here

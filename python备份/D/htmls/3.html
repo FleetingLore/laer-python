@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>2048</title>
+
+    <meta
+      name="description"
+      content="Join the numbers and get to the 2048 tile!"
+    />
+
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"
+    />
+
+    <script src="https://the.gatekeeperconsent.com/cmp.min.js"></script>
+    <script defer src="//www.ezojs.com/ezoic/sa.min.js"></script>
+
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+
+      gtag("config", "G-XM0WT4RJGS");
+    </script>
+
+    <link rel="preload" as="style" href="/style/main.css?8d5e9deb5c" />
+    <link rel="preload" as="script" href="/index.js?662bee8514" />
+    <link
+      rel="preload"
+      href="/style/fonts/ClearSans-Bold.woff2"
+      as="font"
+      type="font/woff2"
+    />
+    <link
+      rel="preload"
+      href="/style/fonts/ClearSans.woff2"
+      as="font"
+      type="font/woff2"
+    />
+
+    <link href="/style/main.css?8d5e9deb5c" rel="stylesheet" type="text/css" />
+
+    <script>
+      !(function (t, e) {
+        var o, n, p, r;
+        e.__SV ||
+          ((window.posthog = e),
+          (e._i = []),
+          (e.init = function (i, s, a) {
+            function g(t, e) {
+              var o = e.split(".");
+              2 == o.length && ((t = t[o[0]]), (e = o[1])),
+                (t[e] = function () {
+                  t.push([e].concat(Array.prototype.slice.call(arguments, 0)));
+                });
+            }
+            ((p = t.createElement("script")).type = "text/javascript"),
+              (p.async = !0),
+              (p.src =
+                s.api_host.replace(".i.posthog.com", "-assets.i.posthog.com") +
+                "/static/array.js"),
+              (r = t.getElementsByTagName("script")[0]).parentNode.insertBefore(
+                p,
+                r
+              );
+            var u = e;
+            for (
+              void 0 !== a ? (u = e[a] = []) : (a = "posthog"),
+                u.people = u.people || [],
+                u.toString = function (t) {
+                  var e = "posthog";
+                  return (
+                    "posthog" !== a && (e += "." + a), t || (e += " (stub)"), e
+                  );
+                },
+                u.people.toString = function () {
+                  return u.toString(1) + ".people (stub)";
+                },
+                o =
+                  "capture identify alias people.set people.set_once set_config register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled onFeatureFlags getFeatureFlag getFeatureFlagPayload reloadFeatureFlags group updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures getActiveMatchingSurveys getSurveys getNextSurveyStep onSessionId".split(
+                    " "
+                  ),
+                n = 0;
+              n < o.length;
+              n++
+            )
+              g(u, o[n]);
+            e._i.push([i, s, a]);
+          }),
+          (e.__SV = 1));
+      })(document, window.posthog || []);
+      posthog.init("phc_QWfaKM7ySwrlDcuLncx1ZjNRww4gZy4kBXNkHxILdNw", {
+        api_host: "https://eu.i.posthog.com",
+        person_profiles: "identified_only", // or 'always' to create profiles for anonymous users as well
+        disable_session_recording: true,
+      });
+    </script>
+
+    <link rel="shortcut icon" href="favicon.ico" />
+    <link rel="apple-touch-icon" href="meta/apple-touch-icon.png" />
+    <link
+      rel="apple-touch-startup-image"
+      href="meta/apple-touch-startup-image-640x1096.png"
+      media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2)"
+    />
+    <!-- iPhone 5+ -->
+    <link
+      rel="apple-touch-startup-image"
+      href="meta/apple-touch-startup-image-640x920.png"
+      media="(device-width: 320px) and (device-height: 480px) and (-webkit-device-pixel-ratio: 2)"
+    />
+    <!-- iPhone, retina -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="MobileOptimized" content="320" />
+
+    <meta name="format-detection" content="telephone=no" />
+
+    <meta property="og:title" content="2048" />
+    <meta property="og:site_name" content="2048" />
+    <meta
+      property="og:description"
+      content="Join the numbers and get to the 2048 tile! Careful: this game is extremely addictive!"
+    />
+    <meta
+      property="og:image"
+      content="http://gabrielecirulli.github.io/2048/meta/og_image.png"
+    />
+
+    <meta name="twitter:card" content="app" />
+    <meta name="twitter:site" content="@gabrielecirulli" />
+    <meta name="twitter:title" content="2048" />
+    <meta
+      name="twitter:description"
+      content="Join the numbers and get to the 2048 tile! Careful: this game is extremely addictive!"
+    />
+
+    <meta
+      name="twitter:image"
+      content="http://gabrielecirulli.github.io/2048/meta/og_image.png"
+    />
+    <meta name="twitter:url" content="http://gabrielecirulli.github.io/2048/" />
+    <meta name="twitter:app:country" content="US" />
+    <meta name="twitter:app:name:iphone" content="2048" />
+    <meta name="twitter:app:id:iphone" content="868076805" />
+    <meta
+      name="twitter:app:url:iphone"
+      content="https://itunes.apple.com/us/app/2048-by-gabriele-cirulli/id868076805"
+    />
+    <meta name="twitter:app:name:ipad" content="2048" />
+    <meta name="twitter:app:id:ipad" content="868076805" />
+    <meta
+      name="twitter:app:url:ipad"
+      content="https://itunes.apple.com/us/app/2048-by-gabriele-cirulli/id868076805"
+    />
+    <meta name="twitter:app:name:googleplay" content="2048" />
+    <meta
+      name="twitter:app:id:googleplay"
+      content="com.gabrielecirulli.app2048"
+    />
+    <meta
+      name="twitter:app:url:googleplay"
+      content="https://play.google.com/store/apps/details?id=com.gabrielecirulli.app2048"
+    />
+  </head>
+
+  <body>
+    <div class="ad-bar">
+      <div id="ezoic-pub-ad-placeholder-144"></div>
+    </div>
+
+    <div class="container upper">
+      <div class="heading">
+        <h1 class="title">2048</h1>
+        <div class="scores-container">
+          <div class="score-container">0</div>
+          <div class="best-container">0</div>
+        </div>
+      </div>
+
+      <div class="above-game">
+        <p class="game-intro">
+          Join the tiles, get to <strong>2048!</strong> <br />
+          <a href="javascript:void(0)" class="how-to-play-link"
+            >How to play →</a
+          >
+        </p>
+        <a class="restart-button">New Game</a>
+      </div>
+
+      <div class="game-container">
+        <div class="game-message">
+          <p></p>
+          <div class="lower">
+            <a class="keep-playing-button">Keep going</a>
+            <a class="retry-button">Try again</a>
+          </div>
+        </div>
+
+        <div class="grid-container">
+          <div class="grid-row">
+            <div class="grid-cell"></div>
+            <div class="grid-cell"></div>
+            <div class="grid-cell"></div>
+            <div class="grid-cell"></div>
+            <div class="grid-cell"></div>
+          </div>
+          <div class="grid-row">
+            <div class="grid-cell"></div>
+            <div class="grid-cell"></div>
+            <div class="grid-cell"></div>
+            <div class="grid-cell"></div>
+            <div class="grid-cell"></div>
+          </div>
+          <div class="grid-row">
+            <div class="grid-cell"></div>
+            <div class="grid-cell"></div>
+            <div class="grid-cell"></div>
+            <div class="grid-cell"></div>
+            <div class="grid-cell"></div>
+          </div>
+          <div class="grid-row">
+            <div class="grid-cell"></div>
+            <div class="grid-cell"></div>
+            <div class="grid-cell"></div>
+            <div class="grid-cell"></div>
+            <div class="grid-cell"></div>
+          </div>
+        </div>
+
+        <div class="tile-container"></div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="game-explanation-container">
+        <p class="game-explanation">
+          <strong class="important">How to play:</strong>
+          <span class="game-explanation-mouse"
+            >Use your <strong>arrow keys</strong></span
+          ><span class="game-explanation-touch"
+            >Swipe with <strong>your fingers</strong></span
+          >
+          to move the tiles. Tiles with the same number
+          <strong>merge into one</strong> when they touch. Add them up to reach
+          <strong>2048!</strong><br />
+          <a href="javascript:void(0)" class="start-playing-link"
+            >Start playing →</a
+          >
+          <a class="feedback-button" href="/cdn-cgi/l/email-protection#f29f97d994b2959390809b979e97919b80879e9e9bdc919d9fcd909d968bcfa29e97938197d7c0c2939696d7c0c2869a97d7c0c2d7b4c2d7cbb4d7cab6d7cbc7d7c0c2979f9d989bd7c0c2869dd7c0c2869a97d7c0c281879098979186d7c0c2869dd7c0c29a979e82d7c0c29f97d7c0c2819d8086d7c0c29e97959b869b9f938697d7c0c2979f939b9ed7c0c294809d9fd7c0c28182939fdc" target="_blank" rel="noopener noreferrer">Send Feedback</a
+          >
+        </p>
+      </div>
+    </div>
+
+    <div id="ezoic-pub-ad-placeholder-136"></div>
+    <div id="ezoic-pub-ad-placeholder-147"></div>
+
+
+    <div class="sidebar sidebar-right" style="display: none">
+      <div id="ezoic-pub-ad-placeholder-138"></div>
+    </div>
+
+    <div class="sidebar sidebar-left" style="display: none">
+      <div id="ezoic-pub-ad-placeholder-145"></div>
+    </div>
+
+    <div class="cookie-notice">
+      <p>
+        2048 uses cookies to analyse traffic to the site and to serve ads.
+        <a href="./privacy-policy.html">Privacy Policy</a> ·
+        <a href="./cookies.html" target="_blank" rel="noopener noreferrer"
+          >Cookie Notice</a
+        >
+      </p>
+      <a class="cookie-notice-dismiss-button">Got it</a>
+    </div>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+      window.sentryOnLoad = function () {
+        console.log("init sentry");
+        Sentry.init({
+          debug: true,
+          allowUrls: ["play2048.co/index.js?662bee8514"],
+          beforeSend(event) {
+            try {
+              const exception =
+                event.exception &&
+                event.exception.values &&
+                event.exception.values[0];
+              if (exception) {
+                const stacktrace = exception.stacktrace;
+                if (stacktrace && stacktrace.frames) {
+                  const fileName =
+                    stacktrace.frames[stacktrace.frames.length - 1].filename;
+                  // Drop the event if it's not from the allowed URL
+                  if (!fileName.includes("/index.js?662bee8514")) {
+                    console.log("beforeSend drop", event);
+                    return null;
+                  }
+                }
+              }
+              console.log("beforeSend pass", event);
+              return event;
+            } catch (e) {
+              console.log("beforeSend error", e, event);
+              return event;
+            }
+          },
+        });
+      };
+    </script>
+    <script
+      src="https://js-de.sentry-cdn.com/8d1ad87026113980373b029cf6bd3795.min.js"
+      crossorigin="anonymous"
+    ></script>
+
+    <script src="/index.js?662bee8514"></script>
+
+    <!-- <div
+      style="display: none"
+      onclick="throw new Error('error message 1')"
+    ></div>
+    <div style="display: none" id="errortesting1"></div> -->
+  </body>
+</html>

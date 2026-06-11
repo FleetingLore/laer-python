@@ -1,0 +1,1 @@
+with open("N",'w') as file: file.write("1")

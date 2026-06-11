@@ -1,0 +1,43 @@
+import AVFoundation
+
+from "H/" load "1.png" > [Image]h1
+from "H/" load "2.png" > [Image]h2
+from "H/" load "3.png" > [Image]h3
+from "H/" load "4.png" > [Image]h4
+from "H/" load "5.png" > [Image]h5
+from "H/" load "6.png" > [Image]h6
+from "H/" load "7.png" > [Image]h7
+from "H/" load "8.png" > [Image]h8
+from "H/" load "9.png" > [Image]h9
+from "H/" load "10.png" > [Image]h10
+
+miu Video{
+    width: 400,
+    heighth: 300,
+    time: 0.1s
+    }
+
+Video(h1) > [Video]v1
+Video(h2) > [Video]v2
+Video(h3) > [Video]v3
+Video(h4) > [Video]v4
+Video(h5) > [Video]v5
+Video(h6) > [Video]v6
+Video(h7) > [Video]v7
+Video(h8) > [Video]v8
+Video(h9) > [Video]v9
+Video(h10) > [Video]v10
+
+Append[
+    v1,
+    v2,
+    v3,
+    v4,
+    v5,
+    v6,
+    v7,
+    v8,
+    v9,
+    v10] > [Vedie]V
+
+from "H/" dump V > "test" as "mp4"

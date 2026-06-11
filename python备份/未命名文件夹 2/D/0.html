@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Some page</title>
+    <style>
+    /* 文本样式 */
+    /* 背景 */
+    body {
+        background: linear-gradient(to bottom, #F2F8FF, #D8FFFB);
+        margin: 0;
+        height: 100vh;
+    }
+    /* 文本 */
+    p {
+        font-size: 16px;
+        line-height: 1.6;
+        background-color: rgba(255, 255, 255, 0.5);
+        padding: 20px;
+        color: #353A49;
+    }
+    /* 比较大的字 */
+    h1 {
+        color: #44CEF4;
+        text-align: center;
+        background-color: rgba(255, 255, 255, 0.5);
+        padding: 20px;
+        cursor: pointer; /* 添加鼠标点击样式 */
+    }
+
+    /* 链接样式 */
+    /* 链接 */
+    a.custom-link {
+        display: inline-block;
+        background-color: #000000;
+        color: white;
+        padding: 10px 20px;
+        text-decoration: none;
+        font-size: 16px;
+        margin: 20px;
+    }
+    /* 点击链接的时候 */
+    a.custom-link:hover {
+        background-color: #D8FFFB;
+    }
+    
+    /* 脚本样式 */
+    /* 输入框 */
+    #game-container {
+        display: none; /* 初始隐藏游戏 */
+        text-align: left;
+        padding: 20px;
+    }
+    
+    #game-container input {
+        padding: 10px;
+        font-size: 16px;
+        margin: 10px 0;
+    }
+    </style>
+</head>
+<body>
+    <h1 id="title" onclick="toggleContent()"></h1>
+    <p id="description"></p>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 20px;">
+        <a href="https://space.bilibili.com/411282991?spm_id_from=333.976.0.0" class="custom-link" id="link1"></a>
+        <a href="https://author.baidu.com/home?context={%22from%22:%22personal-center%22,%22uk%22:%22tNUm-pkW_SQYEaYIKK2wsg%22,%22tab%22:%22dynamic%22}" class="custom-link" id="link2"></a>
+    </div>
+    <p id="trigger"></p>
+    <div id="game-container">
+        <h1 id="game-title"></h1>
+        <p id="game-description"></p>
+        <input type="number" id="guess" placeholder="Enter your guess here">
+        <p id="result"></p>
+    </div>
+    <button onclick="toggleLanguage()">切换语言</button>
+    <script>
+    var secretNumber = Math.floor(Math.random() * 100) + 1;
+    var attempts = 0;
+    var lang = 'zh'; // 默认语言
+
+    var texts = {
+        'en': {
+            title: 'Welcome to Dvclv',
+            description: 'There is nothing but MageniC.',
+            link1: 'at bilibili',
+            link2: 'at baidu',
+            trigger: 'Click here for something awesome!🌚',
+            gameTitle: 'Number Guessing Game',
+            gameDescription: 'Range: 1~100',
+            resultTooLow: 'Too low. Try again.',
+            resultTooHigh: 'Too high. Try again.',
+            resultCorrect: 'Congratulations! You guessed the number in {attempts} attempts.'
+        },
+        'zh': {
+            title: '欢迎来到 Dvclv',
+            description: '以下是磁砖的主页链接。',
+            link1: '磁砖的B站主页',
+            link2: '磁砖的百度主页',
+            trigger: '这里有一个好东西awa',
+            gameTitle: '猜数字游戏！',
+            gameDescription: '范围：1~100',
+            resultTooLow: '太低了。继续。',
+            resultTooHigh: '太高了。继续。',
+            resultCorrect: '你在 {attempts} 次尝试后猜对了数字。'
+        }
+    };
+
+    function setLanguage(lang) {
+        document.getElementById('title').innerText = texts[lang].title;
+        document.getElementById('description').innerText = texts[lang].description;
+        document.getElementById('link1').innerText = texts[lang].link1;
+        document.getElementById('link2').innerText = texts[lang].link2;
+        document.getElementById('trigger').innerText = texts[lang].trigger;
+        document.getElementById('game-title').innerText = texts[lang].gameTitle;
+        document.getElementById('game-description').innerText = texts[lang].gameDescription;
+    }
+
+    function toggleLanguage() {
+        lang = (lang === 'en') ? 'zh' : 'en';
+        setLanguage(lang);
+    }
+
+    function checkGuess() {
+        var userGuess = document.getElementById("guess").value;
+        if (isNaN(userGuess) || userGuess.trim() === '') {
+            document.getElementById("result").innerHTML = texts[lang].resultTooLow;
+            return;
+        }
+        
+        userGuess = Number(userGuess);
+        attempts++;
+        
+        if (userGuess == secretNumber) {
+            document.getElementById("result").innerHTML = texts[lang].resultCorrect.replace('{attempts}', attempts);
+        } else if (userGuess < secretNumber) {
+            document.getElementById("result").innerHTML = texts[lang].resultTooLow;
+        } else if (userGuess > secretNumber) {
+            document.getElementById("result").innerHTML = texts[lang].resultTooHigh;
+        }
+        
+        document.getElementById("guess").value = ""; 
+    }
+    
+    document.getElementById('guess').addEventListener('keypress', function(event) {
+        if (event.keyCode === 13) {
+            event.preventDefault();
+            checkGuess();
+        }
+    });
+    
+    function toggleContent() {
+        var gameContainer = document.getElementById('game-container');
+        if (gameContainer.style.display === 'none') {
+            gameContainer.style.display = 'block';
+        } else {
+            gameContainer.style.display = 'none';
+        }
+    }
+
+    document.getElementById('trigger').addEventListener('click', function() {
+        document.getElementById('game-container').style.display = 'block';
+    });
+
+    setLanguage(lang); // 设置初始语言
+</script>
+</body>
+</html>
